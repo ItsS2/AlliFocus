@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Allífocus</title>
+    <link rel="preload" href="assets/fonts/BagelFatOne-Latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="allifocusstyle.css">
+    <noscript><style>#carga { display: none; }</style></noscript>
+</head>
+<body>
+<!-- Pantalla de carga: 1) "..." (un toque inicia la música y saluda)  2) logo + barra de carga  3) botón Empezar -->
+<div id="carga" class="en-puerta" role="dialog" aria-modal="true" aria-label="Pantalla de carga de AlliFocus">
+    <div id="carga-puerta" class="carga-puerta" role="button" tabindex="0" aria-label="Toca para continuar">
+        <p id="carga-puerta-txt" class="carga-puerta-txt"><span class="puntos" aria-hidden="true"><i>.</i><i>.</i><i>.</i></span></p>
+    </div>
+    <img src="recursos/AlliFocuseslogan.png" alt="AlliFocus: Concéntrate en lo que puedes lograr">
+    <div class="carga-barra" role="progressbar" aria-label="Cargando" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+    <div id="carga-bienvenida" class="carga-bienvenida" hidden>
+        <button class="btn principal grande" id="carga-entrar">Empezar</button>
+    </div>
+</div>
+<div class="app">
+
+    <aside class="sidebar">
+        <div class="marca">
+            <img class="logo-img" src="recursos/AlliFocustitulo.png" alt="AlliFocus">
+        </div>
+        <nav class="nav" aria-label="Principal">
+            <button class="nav-item activo" data-vista="inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg><span>Inicio</span></button>
+            <button class="nav-item" data-vista="fokus"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg><span>Focus</span></button>
+            <button class="nav-item" data-vista="tienda"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 016 0v2"/></svg><span>Tienda</span></button>
+            <button class="nav-item" data-vista="metas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 01-2 2H6a2 2 0 01-2-2V7a2 2 0 012-2h9"/></svg><span>Metas</span></button>
+        </nav>
+    </aside>
+
+    <main class="fondoapp">
+        <header class="topbar">
+            <img class="logo-top" src="recursos/AlliFocustitulo.png" alt="AlliFocus">
+            <span id="fecha"></span>
+            <div class="badges">
+                <span class="badge naranja" id="racha">Racha 0</span>
+                <span class="badge verde" id="monedas"><img class="moneda-img" src="recursos/moneda.png" alt="Monedas"><b>0</b></span>
+                <button class="icon-btn" data-ir="perfil" aria-label="Mi perfil y estadísticas">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
+                    <img id="topbar-foto" alt="" hidden>
+                </button>
+            </div>
+        </header>
+
+        <!-- ===== INICIO ===== -->
+        <section id="vista-inicio" class="vista visible" data-elegida="">
+            <div class="card hero">
+                <div class="mascota-caja">
+                    <div class="pet-escena">
+                        <div class="floppy grande pet-floppy" data-floppy role="img" aria-label="Floppy, tu mascota. Tócala para saludar." tabindex="0"></div>
+                        <div class="floppy grande pacey pet-pacey" data-pacey role="img" aria-label="Pacey, tu mascota. Tócala para saludar." tabindex="0"></div>
+                        <p id="pet-vacio" class="pet-vacio">Elige a tu compañero de estudio</p>
+                        <div class="mochila-lateral">
+                            <button class="mochila-btn" id="btn-mochila" aria-label="Abrir la mochila con tu comida" aria-expanded="false" aria-controls="mochila-slots">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M9 6V4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/><path d="M8 21v-5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v5"/><path d="M8 10h8"/></svg>
+                            </button>
+                            <div class="mochila-slots" id="mochila-slots" role="group" aria-label="Comida de tu mochila"></div>
+                        </div>
+                    </div>
+                    <div class="elegir-fila" role="group" aria-label="Elegir mascota">
+                        <button class="elegir" data-mascota="floppy" aria-pressed="false">
+                            <span class="prev prev-floppy" aria-hidden="true"></span>
+                            <span class="elegir-texto"><strong>Floppy</strong><small>Modo exigente</small></span>
+                        </button>
+                        <button class="elegir" data-mascota="pacey" aria-pressed="false">
+                            <span class="prev prev-pacey" aria-hidden="true"></span>
+                            <span class="elegir-texto"><strong>Pacey</strong><small>Modo tranquilo</small></span>
+                        </button>
+                    </div>
+                </div>
+                <div class="hero-texto">
+                    <h1 id="saludo">Bienvenido</h1>
+                    <p id="motivacion" class="muted">Todo listo?</p>
+                    <div id="pet-panel" class="pet-panel" hidden>
+                        <div class="pet-nombre">
+                            <strong id="pet-nombre"></strong>
+                            <span class="badge neutro" id="pet-modo"></span>
+                            <span class="badge ok" id="pet-estado"></span>
+                        </div>
+                        <div class="atencion-linea"><span>Atención</span><b id="pet-porc">0%</b></div>
+                        <div class="barra" id="pet-barra" role="progressbar" aria-label="Atención de tu mascota" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="pet-barra-fill"></div></div>
+                        <p id="pet-mensaje" class="muted"></p>
+                        <p id="pet-efecto" class="badge naranja-suave" hidden></p>
+                    </div>
+                    <div class="fila">
+                        <button class="btn principal grande" data-ir="fokus">Empezar a enfocarme</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="card stat"><b id="res-min">0</b><span>min de estudio hoy</span></div>
+                <div class="card stat"><b id="res-bloques">0</b><span>sesiones completadas hoy</span></div>
+                <div class="card stat"><b id="res-meta">0/0</b><span>metas cumplidas</span></div>
+            </div>
+
+            <div class="card">
+                <div class="card-cab"><div><h2>Progreso del día</h2><p class="muted" id="dia-txt"></p></div></div>
+                <div class="barra grande"><div id="dia-barra"></div></div>
+            </div>
+
+            <div class="dos-col">
+                <div class="card">
+                    <div class="card-cab"><div><h2>Metas pendientes</h2><p class="muted">Lo que sigue en tu lista.</p></div></div>
+                    <ul class="lista" id="res-pendientes"></ul>
+                    <div class="fila"><button class="btn" data-ir="metas">Ver todas las metas</button></div>
+                </div>
+                <div class="card">
+                    <div class="card-cab"><div><h2>Guías de estudio</h2><p class="muted">Técnicas explicadas paso a paso, con actividades para practicar.</p></div></div>
+                    <div class="fila"><button class="btn" data-ir="guias">Abrir guías</button></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== FOCUS (temporizador Pomodoro) ===== -->
+        <section id="vista-fokus" class="vista">
+            <div class="fokus-grid">
+                <div class="card timer-card">
+                    <div class="seg" aria-hidden="true">
+                        <span class="seg-enfoque">Estudio</span>
+                        <span class="seg-corto">Descanso corto</span>
+                        <span class="seg-largo">Descanso largo</span>
+                    </div>
+                    <label class="tarea-sel">Tarea
+                        <select id="tarea-select"></select>
+                    </label>
+                    <div class="timer-centro">
+                        <div class="ring-caja">
+                            <svg class="ring" viewBox="0 0 200 200" aria-hidden="true">
+                                <circle class="ring-bg" cx="100" cy="100" r="90"/>
+                                <circle id="anillo" class="ring-fg" cx="100" cy="100" r="90" transform="rotate(-90 100 100)" stroke-dasharray="565.49" stroke-dashoffset="0"/>
+                            </svg>
+                            <div class="ring-texto">
+                                <div id="tiempo" aria-live="off">25:00</div>
+                                <span id="fase-nombre">Concentración</span>
+                            </div>
+                        </div>
+                        <!-- Floppy acompaña el estudio; Pacey aparece en los descansos -->
+                        <div class="floppy chico floppy-fokus" data-floppy role="img" aria-label="Floppy te acompaña" tabindex="0"></div>
+                        <div class="floppy chico pacey pacey-fokus" data-pacey role="img" aria-label="Pacey te acompaña en el descanso" tabindex="0"></div>
+                    </div>
+                    <p id="pomodoro-info" class="muted centro">Pomodoro 1 de 4</p>
+                    <div class="puntos" id="puntos" aria-hidden="true"></div>
+                    <p id="ciclos-hoy" class="muted centro">Ciclos completos hoy: 0</p>
+                    <p id="siguiente-fase" class="centro fuerte">Descanso siguiente: 5 min</p>
+                    <p id="estado-timer" class="muted centro"></p>
+                    <div class="fila centro-fila">
+                        <button class="btn principal grande" id="btn-iniciar">Iniciar</button>
+                        <button class="btn" id="btn-reiniciar">Reiniciar</button>
+                    </div>
+                </div>
+
+                <div class="fokus-lado">
+                    <div class="card">
+                        <div class="card-cab"><div><h2>Sonido ambiental</h2><p class="muted">Opcional: puedes estudiar sin sonido.</p></div></div>
+                        <div class="sonidos-grid" id="lista-sonidos"></div>
+                        <p id="estado-sonido" class="muted">Elige un sonido para empezar.</p>
+                        <div class="fila">
+                            <button class="btn principal" id="btn-sonido-play">Reproducir</button>
+                            <button class="btn" id="btn-sonido-stop">Detener</button>
+                            <label class="chk">Volumen <input type="range" id="volumen" min="0" max="100" aria-label="Volumen"></label>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-cab"><div><h2>Duración de las sesiones</h2><p class="muted">Al guardar, la fase actual vuelve a empezar.</p></div></div>
+                        <div class="ajustes-grid">
+                            <label class="campo">Estudio (min)<input type="number" id="cfg-enfoque" min="1" max="180"></label>
+                            <label class="campo">Descanso corto (min)<input type="number" id="cfg-corto" min="1" max="60"></label>
+                            <label class="campo">Descanso largo (min)<input type="number" id="cfg-largo" min="1" max="90"></label>
+                            <label class="campo">Bloques antes del descanso largo<input type="number" id="cfg-bloques" min="1" max="12"></label>
+                            <label class="campo">Meta diaria (min)<input type="number" id="cfg-metaDia" min="10" max="600"></label>
+                        </div>
+                        <div class="fila">
+                            <button class="btn principal" id="btn-guardar-cfg">Guardar</button>
+                            <button class="btn" id="btn-restablecer">Valores originales</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== TIENDA ===== -->
+        <section id="vista-tienda" class="vista">
+            <div class="card tienda-cab">
+                <div><h2>Tienda</h2><p class="muted">Cambia tus monedas por comida para tu mascota. Es opcional: estudiar también recupera su atención.</p></div>
+                <span class="badge naranja saldo"><img class="moneda-img" src="recursos/moneda.png" alt="Monedas"> <b id="tienda-saldo">0</b></span>
+            </div>
+            <div class="tienda-grid">
+                <article class="comida comida1">
+                    <img class="frutas" src="recursos/fresa.png" alt="fresa">
+                    <h3 class="Lfrutas">Fresa</h3>
+                    <p class="muted desc">Dulce y fresca. Un empujón de ánimo para tu mascota.</p>
+                    <p class="muted efecto-txt" data-efecto="Fresa"></p>
+                    <p class="precio"><img class="moneda-img" src="recursos/moneda.png" alt="Monedas"> 10</p>
+                    <button class="comprar" data-item="Fresa" data-icono="🍓" data-precio="10">Comprar</button>
+                </article>
+                <article class="comida comida2">
+                    <img class="frutas" src="recursos/jugo.png" alt="jugo">
+                    <h3 class="Lfrutas">Jugo</h3>
+                    <p class="muted desc">Una caja de jugo para un respiro más largo.</p>
+                    <p class="muted efecto-txt" data-efecto="Jugo"></p>
+                    <p class="precio"><img class="moneda-img" src="recursos/moneda.png" alt="Monedas"> 15</p>
+                    <button class="comprar" data-item="Jugo" data-icono="🧃" data-precio="15">Comprar</button>
+                </article>
+                <article class="comida comida3">
+                    <img class="frutas" src="recursos/lechuga.png" alt="lechuga">
+                    <h3 class="Lfrutas">Lechuga</h3>
+                    <p class="muted desc">Crujiente y ligera, ideal para una merienda sana.</p>
+                    <p class="muted efecto-txt" data-efecto="Lechuga"></p>
+                    <p class="precio"><img class="moneda-img" src="recursos/moneda.png" alt="Monedas"> 8</p>
+                    <button class="comprar" data-item="Lechuga" data-icono="🥬" data-precio="8">Comprar</button>
+                </article>
+                <article class="comida">
+                    <img class="frutas" src="recursos/zanahoria.png" alt="zanahoria">
+                    <h3 class="Lfrutas">Zanahoria</h3>
+                    <p class="muted desc">Clásica y crujiente. A tu mascota le encanta.</p>
+                    <p class="muted efecto-txt" data-efecto="Zanahoria"></p>
+                    <p class="precio"><img class="moneda-img" src="recursos/moneda.png" alt="Monedas"> 8</p>
+                    <button class="comprar" data-item="Zanahoria" data-icono="🥕" data-precio="8">Comprar</button>
+                </article>
+            </div>
+            <div class="card">
+                <div class="card-cab"><div><h2>Mi mochila</h2><p class="muted">Usa tu comida para recuperar atención y frenar su descenso por un tiempo.</p></div></div>
+                <ul class="lista" id="mochila-lista"></ul>
+            </div>
+        </section>
+
+        <!-- ===== METAS ===== -->
+        <section id="vista-metas" class="vista">
+            <div class="metas-grid">
+                <div class="card form-card">
+                    <div class="card-cab"><h2 id="meta-form-titulo">Nueva meta</h2></div>
+                    <label class="campo">Título
+                        <input id="nueva-meta" type="text" maxlength="80" placeholder="Ej: Entregar el informe de Química">
+                    </label>
+                    <label class="campo">Descripción (opcional)
+                        <textarea id="meta-desc" maxlength="200" rows="2" placeholder="Detalles que quieras recordar"></textarea>
+                    </label>
+                    <label class="campo">Fecha límite (opcional)
+                        <input id="meta-fecha" type="date">
+                    </label>
+                    <div class="fila">
+                        <button class="btn principal" id="btn-agregar">Agregar meta</button>
+                        <button class="btn" id="btn-cancelar-edicion" hidden>Cancelar</button>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-cab"><div><h2>Mi progreso</h2><p class="muted" id="metas-progreso-txt"></p></div></div>
+                    <div class="barra grande"><div id="metas-barra"></div></div>
+                    <div class="filtros" role="group" aria-label="Filtrar metas">
+                        <button class="btn filtro" data-filtro="todas" aria-pressed="true">Todas</button>
+                        <button class="btn filtro" data-filtro="pendientes" aria-pressed="false">Pendientes</button>
+                        <button class="btn filtro" data-filtro="completadas" aria-pressed="false">Completadas</button>
+                    </div>
+                    <ul class="lista-metas" id="lista-metas"></ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== GUÍAS DE ESTUDIO (se abre desde Inicio) ===== -->
+        <section id="vista-guias" class="vista">
+            <div class="card" id="guias-card">
+                <div class="card-cab"><div><h2>Guías de estudio</h2><p class="muted">Elige una guía, léela y practica con sus actividades. Tu avance se guarda.</p></div><button class="btn" data-ir="inicio">Volver al inicio</button></div>
+                <div class="guias-grid" id="guias-lista"></div>
+            </div>
+            <div class="card" id="guia-detalle" hidden></div>
+        </section>
+
+        <!-- ===== PERFIL (se abre desde el icono de la parte superior) ===== -->
+        <section id="vista-perfil" class="vista">
+            <div class="card perfil-cab">
+                <div class="avatar-bloque">
+                    <div class="avatar">
+                        <img id="perfil-foto" alt="Tu foto de perfil" hidden>
+                        <svg class="avatar-vacio" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
+                    </div>
+                    <div class="fila centro-fila">
+                        <button class="btn" id="btn-foto">Elegir foto</button>
+                        <button class="btn ghost" id="btn-quitar-foto" hidden>Quitar</button>
+                    </div>
+                    <input type="file" id="foto-input" accept="image/*" hidden>
+                </div>
+                <div class="perfil-datos">
+                    <h2>Mi perfil</h2>
+                    <label class="campo">Tu apodo <input type="text" id="perfil-nombre" maxlength="20" placeholder="Escribe tu apodo"></label>
+                    <p id="perfil-desde" class="muted"></p>
+                </div>
+                <button class="btn" data-ir="inicio">Volver al inicio</button>
+            </div>
+            <div class="stats-grid" id="perfil-stats"></div>
+            <div class="dos-col">
+                <div class="card">
+                    <div class="card-cab"><h2>Historial reciente</h2></div>
+                    <ul class="lista" id="historial"></ul>
+                </div>
+                <div class="card">
+                    <div class="card-cab"><h2>Recompensas</h2></div>
+                    <p id="perfil-recompensas" class="muted"></p>
+                    <div class="card-cab sep"><h2>Preferencias</h2></div>
+                    <label class="chk"><input type="checkbox" id="chk-sonido"> Efectos de sonido (clics, compras, monedas y sesiones)</label>
+                    <label class="chk"><input type="checkbox" id="chk-anim"> Animaciones de las mascotas</label>
+                    <div class="fila"><button class="btn peligro" id="btn-borrar">Borrar mis datos</button></div>
+                </div>
+            </div>
+            <p class="creditos-mini">AlliFocus · Proyecto de grado, U.E. "Federico González Suárez", Durán, Ecuador.</p>
+        </section>
+    </main>
+</div>
+
+<div id="aviso" role="status"></div>
+
+<script src="focus.js"></script>
+<script src="animaciones.js"></script>
+</body>
+</html>
